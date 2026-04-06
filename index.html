@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UAE Car Loan Assistance helps you secure your dream used car with instant seller payment and bank-approved loan support." />
+  <title>UAE Car Loan Assistance</title>
+  <link rel="icon" type="image/png" href="./assets/uae-carloan-logo.png" />
+  <link rel="apple-touch-icon" href="./assets/uae-carloan-logo.png" />
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T77C9GVC');</script>
+  <!-- End Google Tag Manager -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: "#ecfdf5",
+              100: "#d1fae5",
+              500: "#10b981",
+              600: "#059669",
+              700: "#047857"
+            }
+          },
+          boxShadow: {
+            card: "0 16px 50px -18px rgba(15, 23, 42, 0.35)",
+            soft: "0 10px 30px -14px rgba(15, 23, 42, 0.28)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      color-scheme: light;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .hero-bg {
+      background-image: url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=80");
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.06);
+      filter: blur(3px);
+    }
+
+    .focus-ring:focus-visible {
+      outline: 3px solid rgba(16, 185, 129, 0.45);
+      outline-offset: 2px;
+    }
+
+    .card-lift {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+      border: 1px solid transparent;
+    }
+
+    .card-lift::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0), rgba(16, 185, 129, 0.1));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .card-lift:hover {
+      transform: translateY(-8px) scale(1.015);
+      border-color: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 24px 48px -22px rgba(15, 23, 42, 0.45);
+    }
+
+    .card-lift:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      transition: transform 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+    }
+
+    .card-lift:hover .card-icon {
+      transform: scale(1.08);
+      background-color: #d1fae5;
+      color: #047857;
+    }
+
+    .btn-pop {
+      transition: transform 0.22s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-pop:hover {
+      transform: scale(1.02);
+      box-shadow: 0 14px 30px -14px rgba(16, 185, 129, 0.6);
+    }
+
+    .dropdown-panel {
+      transform-origin: top;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .dropdown-panel.hidden-state {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+      pointer-events: none;
+    }
+
+    .salary-option {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .salary-option.is-selected {
+      background-color: #ecfdf5;
+      color: #047857;
+    }
+
+    .field-error {
+      color: #dc2626;
+    }
+
+    @keyframes shakeX {
+      10%,
+      90% {
+        transform: translateX(-2px);
+      }
+
+      20%,
+      80% {
+        transform: translateX(3px);
+      }
+
+      30%,
+      50%,
+      70% {
+        transform: translateX(-4px);
+      }
+
+      40%,
+      60% {
+        transform: translateX(4px);
+      }
+    }
+
+    .shake-field {
+      animation: shakeX 0.36s ease-in-out;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 6.8vw, 3.2rem);
+      line-height: 1.1;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.8vw, 1.25rem);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 420px) {
+      .hero-bg {
+        transform: scale(1.03);
+        filter: blur(2px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal,
+      .reveal.is-visible,
+      .card-lift,
+      .btn-pop,
+      .dropdown-panel {
+        transition: none !important;
+        transform: none !important;
+      }
+
+      .shake-field {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body id="top" class="bg-slate-50 text-slate-900 antialiased">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T77C9GVC"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <section class="relative isolate overflow-hidden">
+    <div class="hero-bg absolute inset-0" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-slate-950/75" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/25 via-slate-900/10 to-cyan-400/15" aria-hidden="true"></div>
+
+    <div class="relative z-10">
+      <header class="border-b border-white/10">
+        <nav class="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8" aria-label="Primary">
+          <a href="./index.html" class="focus-ring inline-flex items-center gap-3 rounded-lg">
+            <img src="./assets/uae-carloan-logo.png" alt="UAE Car Loan Assistance logo" class="h-11 w-11 rounded-full border border-white/25 bg-white/95 object-cover p-0.5 shadow-lg shadow-black/30 sm:h-12 sm:w-12" />
+            <span class="text-base font-semibold tracking-wide text-white sm:text-lg">UAE Car Loan Assistance</span>
+          </a>
+          <a href="tel:+971528664898" data-contact-action="call" class="focus-ring btn-pop inline-flex items-center rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-400">Call Now</a>
+        </nav>
+      </header>
+
+      <div class="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8 lg:py-20">
+        <div class="grid items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-14">
+          <div class="order-2">
+            <div id="eligibility-form" class="reveal mx-auto w-full max-w-md rounded-3xl bg-white px-6 pt-6 pb-4 shadow-card ring-1 ring-slate-100 sm:px-7 sm:pt-7 sm:pb-5 md:ml-auto md:mr-0">
+              <p class="mb-5 text-xl font-bold text-slate-900">Check Your Loan Eligibility</p>
+
+              <form id="leadForm" class="space-y-4" novalidate>
+                <div>
+                  <label for="fullName" class="mb-1.5 block text-sm font-medium text-slate-700">Full Name</label>
+                  <input id="fullName" name="fullName" type="text" autocomplete="name" required class="focus-ring w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition" placeholder="Enter your full name" aria-describedby="fullNameError" />
+                  <p id="fullNameError" class="field-error mt-1.5 hidden text-xs"></p>
+                </div>
+
+                <div>
+                  <label for="email" class="mb-1.5 block text-sm font-medium text-slate-700">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required class="focus-ring w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition" placeholder="Enter your email address" aria-describedby="emailError" />
+                  <p id="emailError" class="field-error mt-1.5 hidden text-xs"></p>
+                </div>
+
+                <div>
+                  <label for="phone" class="mb-1.5 block text-sm font-medium text-slate-700">Phone Number</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" required class="focus-ring w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition" placeholder="+971 5X XXX XXXX" aria-describedby="phoneError" />
+                  <p id="phoneError" class="field-error mt-1.5 hidden text-xs"></p>
+                </div>
+
+                <div class="relative">
+                  <label for="salaryBtn" class="mb-1.5 block text-sm font-medium text-slate-700">Monthly Salary</label>
+
+                  <input id="salary" name="salary" type="hidden" value="" required />
+
+                  <button id="salaryBtn" type="button" aria-haspopup="listbox" aria-expanded="false" class="focus-ring flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-sm text-slate-700 shadow-soft transition hover:border-emerald-300 hover:bg-emerald-50/30" aria-describedby="salaryError">
+                    <span class="inline-flex items-center gap-2">
+                      <svg class="h-4 w-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 1v22"></path>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                      </svg>
+                      <span id="salaryValue" class="text-slate-500">Choose salary range (AED)</span>
+                    </span>
+                    <svg id="salaryChevron" class="h-4 w-4 text-slate-500 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06z" clip-rule="evenodd"></path>
+                    </svg>
+                  </button>
+
+                  <ul id="salaryMenu" role="listbox" class="dropdown-panel hidden-state absolute z-20 mt-2 w-full overflow-hidden rounded-xl border border-slate-200 bg-white p-1 shadow-card">
+                    <li>
+                      <button type="button" class="salary-option w-full rounded-lg px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100" data-value="<3000" data-label="Below AED 3,000">
+                        Below AED 3,000
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="salary-option w-full rounded-lg px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100" data-value="3000-5000" data-label="AED 3,000 - 5,000">
+                        AED 3,000 - 5,000
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="salary-option w-full rounded-lg px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100" data-value="5000-10000" data-label="AED 5,000 - 10,000">
+                        AED 5,000 - 10,000
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="salary-option w-full rounded-lg px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100" data-value="10000+" data-label="AED 10,000+">
+                        AED 10,000+
+                      </button>
+                    </li>
+                  </ul>
+
+                  <p id="salaryError" class="field-error mt-1.5 hidden text-xs"></p>
+                </div>
+
+                <p class="text-xs leading-relaxed text-slate-500">
+                  By clicking the submit button, you agree to our
+                  <a href="./terms-and-conditions/index.html" target="_blank" rel="noopener noreferrer" class="focus-ring rounded font-medium text-emerald-700 underline-offset-2 hover:underline">Terms &amp; Conditions</a>
+                  and
+                  <a href="./privacy-policy/index.html" target="_blank" rel="noopener noreferrer" class="focus-ring rounded font-medium text-emerald-700 underline-offset-2 hover:underline">Privacy Policy</a>.
+                </p>
+
+                <button type="submit" class="focus-ring btn-pop inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 hover:bg-emerald-500">
+                  Submit
+                </button>
+
+                <p id="formMessage" class="min-h-[1.25rem] text-sm" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+
+          <div class="order-1 reveal">
+            <p class="mb-5 inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-400/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-100">Seller Payment + Bank Loan Support</p>
+            <h1 class="hero-title max-w-2xl font-extrabold text-white">Get Your Dream Car in UAE – Even Without Cash in Hand</h1>
+            <p class="hero-subtitle mt-6 max-w-2xl text-slate-100">Instant seller payment. Bank-approved loans. No delays, no stress.</p>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-sm text-slate-100 ring-1 ring-white/15 backdrop-blur">
+                <span aria-hidden="true">✔</span>
+                <span>Instant Seller Payment</span>
+              </div>
+              <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-sm text-slate-100 ring-1 ring-white/15 backdrop-blur">
+                <span aria-hidden="true">✔</span>
+                <span>Bank Loan Assistance</span>
+              </div>
+              <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-sm text-slate-100 ring-1 ring-white/15 backdrop-blur">
+                <span aria-hidden="true">✔</span>
+                <span>Zero Down Payment Option</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="why-us" class="py-14 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center reveal">
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Why UAE Buyers Choose Us</h2>
+          <p class="mt-3 text-slate-600">Smart financing guidance with fast coordination so you can lock your car deal before it slips away.</p>
+        </div>
+
+        <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="reveal card-lift rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
+            <div class="card-icon mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"></path><path d="M12 3v18"></path></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-900">Instant Payment</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Pay seller immediately and secure the vehicle without waiting for long paperwork cycles.</p>
+          </article>
+
+          <article class="reveal card-lift rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
+            <div class="card-icon mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7"></path><path d="M4 10h16v10H4z"></path><path d="M9 21V14h6v7"></path></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-900">Bank Loan</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">100% bank-based loan arrangements only, with clear eligibility support from our team.</p>
+          </article>
+
+          <article class="reveal card-lift rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
+            <div class="card-icon mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 15h8"></path><path d="M10 9h4"></path></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-900">Zero Down</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Low / zero down payment options to make ownership easier and reduce upfront burden.</p>
+          </article>
+
+          <article class="reveal card-lift rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
+            <div class="card-icon mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-900">Fast Process</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Quick approval and transfer workflow so you can complete your deal as early as possible.</p>
+          </article>
+
+          <article class="reveal card-lift rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
+            <div class="card-icon mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-900">Full Support</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Documentation handled end-to-end with guidance at each stage for a hassle-free experience.</p>
+          </article>
+
+          <article class="reveal card-lift rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
+            <div class="card-icon mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-900">Safe &amp; Secure</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">Trusted process designed for safe seller payment and compliant bank-financed transactions.</p>
+          </article>
+        </div>
+
+        <div class="mt-8 text-center">
+          <a href="#top" data-scroll-top="true" class="focus-ring btn-pop reveal inline-flex items-center justify-center rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 hover:bg-emerald-500">Apply Now</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="bg-slate-900 py-14 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center reveal">
+          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">How It Works</h2>
+          <p class="mt-3 text-slate-300">A clear step-by-step path to secure your car deal quickly and safely.</p>
+        </div>
+
+        <div class="relative mt-12">
+          <div class="pointer-events-none absolute left-11 top-11 bottom-11 w-0.5 bg-gradient-to-b from-emerald-400/15 via-emerald-400/45 to-emerald-400/15 md:hidden" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute left-[10%] right-[10%] top-11 hidden h-0.5 bg-gradient-to-r from-emerald-400/15 via-emerald-400/45 to-emerald-400/15 md:block" aria-hidden="true"></div>
+
+          <ol class="relative space-y-5 md:grid md:grid-cols-5 md:gap-4 md:space-y-0">
+            <li class="reveal">
+              <article class="group flex items-start gap-4 rounded-2xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 p-4 shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-emerald-300/35 hover:from-white/15 hover:to-white/10 md:min-h-[178px] md:flex-col md:items-center md:justify-start md:text-center">
+                <span class="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-lg font-bold text-white ring-4 ring-emerald-400/20 shadow-lg shadow-emerald-500/30">1</span>
+                <div class="pt-1 md:pt-2">
+                  <p class="text-[11px] uppercase tracking-wider text-emerald-300/90">Step 1</p>
+                  <h3 class="mt-1 text-sm font-semibold text-white">Choose Your Car</h3>
+                </div>
+              </article>
+            </li>
+
+            <li class="reveal">
+              <article class="group flex items-start gap-4 rounded-2xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 p-4 shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-emerald-300/35 hover:from-white/15 hover:to-white/10 md:min-h-[178px] md:flex-col md:items-center md:justify-start md:text-center">
+                <span class="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-lg font-bold text-white ring-4 ring-emerald-400/20 shadow-lg shadow-emerald-500/30">2</span>
+                <div class="pt-1 md:pt-2">
+                  <p class="text-[11px] uppercase tracking-wider text-emerald-300/90">Step 2</p>
+                  <h3 class="mt-1 text-sm font-semibold text-white">Talk to Our Agent</h3>
+                </div>
+              </article>
+            </li>
+
+            <li class="reveal">
+              <article class="group flex items-start gap-4 rounded-2xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 p-4 shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-emerald-300/35 hover:from-white/15 hover:to-white/10 md:min-h-[178px] md:flex-col md:items-center md:justify-start md:text-center">
+                <span class="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-lg font-bold text-white ring-4 ring-emerald-400/20 shadow-lg shadow-emerald-500/30">3</span>
+                <div class="pt-1 md:pt-2">
+                  <p class="text-[11px] uppercase tracking-wider text-emerald-300/90">Step 3</p>
+                  <h3 class="mt-1 text-sm font-semibold text-white">Share Details</h3>
+                </div>
+              </article>
+            </li>
+
+            <li class="reveal">
+              <article class="group flex items-start gap-4 rounded-2xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 p-4 shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-emerald-300/35 hover:from-white/15 hover:to-white/10 md:min-h-[178px] md:flex-col md:items-center md:justify-start md:text-center">
+                <span class="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-lg font-bold text-white ring-4 ring-emerald-400/20 shadow-lg shadow-emerald-500/30">4</span>
+                <div class="pt-1 md:pt-2">
+                  <p class="text-[11px] uppercase tracking-wider text-emerald-300/90">Step 4</p>
+                  <h3 class="mt-1 text-sm font-semibold text-white">We Pay Seller</h3>
+                </div>
+              </article>
+            </li>
+
+            <li class="reveal">
+              <article class="group flex items-start gap-4 rounded-2xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 p-4 shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-emerald-300/35 hover:from-white/15 hover:to-white/10 md:min-h-[178px] md:flex-col md:items-center md:justify-start md:text-center">
+                <span class="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-lg font-bold text-white ring-4 ring-emerald-400/20 shadow-lg shadow-emerald-500/30">5</span>
+                <div class="pt-1 md:pt-2">
+                  <p class="text-[11px] uppercase tracking-wider text-emerald-300/90">Step 5</p>
+                  <h3 class="mt-1 text-sm font-semibold text-white">Loan &amp; Transfer Done</h3>
+                </div>
+              </article>
+            </li>
+          </ol>
+        </div>
+
+        <div class="mt-8 text-center">
+          <a href="#top" data-scroll-top="true" class="focus-ring btn-pop reveal inline-flex items-center justify-center rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 hover:bg-emerald-400">Apply Now</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="py-14 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center reveal">
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">What You Get</h2>
+        </div>
+
+        <div class="mt-9 grid gap-4 md:grid-cols-2">
+          <article class="reveal card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
+            <p class="inline-flex items-center gap-3 text-base font-medium text-slate-800">
+              <span class="card-icon flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 12h4"></path></svg>
+              </span>
+              <span>Immediate Seller Payment</span>
+            </p>
+          </article>
+
+          <article class="reveal card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
+            <p class="inline-flex items-center gap-3 text-base font-medium text-slate-800">
+              <span class="card-icon flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7"></path><path d="M4 10h16v10H4z"></path></svg>
+              </span>
+              <span>Bank Loan Assistance</span>
+            </p>
+          </article>
+
+          <article class="reveal card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
+            <p class="inline-flex items-center gap-3 text-base font-medium text-slate-800">
+              <span class="card-icon flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"></path><path d="M12 3v18"></path><circle cx="12" cy="12" r="9"></circle></svg>
+              </span>
+              <span>Zero Down Payment Option</span>
+            </p>
+          </article>
+
+          <article class="reveal card-lift rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
+            <p class="inline-flex items-center gap-3 text-base font-medium text-slate-800">
+              <span class="card-icon flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path></svg>
+              </span>
+              <span>Complete Documentation</span>
+            </p>
+          </article>
+        </div>
+
+        <div class="mt-8 text-center">
+          <a href="#top" data-scroll-top="true" class="focus-ring btn-pop reveal inline-flex items-center justify-center rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 hover:bg-emerald-500">Apply Now</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust" class="bg-gradient-to-b from-slate-50 to-emerald-50/40 py-14 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center reveal">
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Trusted Car Loan Assistance</h2>
+        </div>
+
+        <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="reveal rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-100 transition duration-300 hover:scale-[1.03] hover:shadow-card">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><path d="M20 8v6"></path><path d="M23 11h-6"></path></svg>
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-slate-900">1000+</h3>
+            <p class="mt-1 text-sm text-slate-600">Customers Assisted</p>
+          </article>
+
+          <article class="reveal rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-100 transition duration-300 hover:scale-[1.03] hover:shadow-card">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path></svg>
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-slate-900">Fast</h3>
+            <p class="mt-1 text-sm text-slate-600">Processing Support</p>
+          </article>
+
+          <article class="reveal rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-100 transition duration-300 hover:scale-[1.03] hover:shadow-card">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"></path><path d="M12 3l7 4v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V7z"></path></svg>
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-slate-900">High</h3>
+            <p class="mt-1 text-sm text-slate-600">Approval Rate</p>
+          </article>
+
+          <article class="reveal rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-100 transition duration-300 hover:scale-[1.03] hover:shadow-card">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11"></path><path d="M7 17h11"></path><path d="M3 7l3-3"></path><path d="M3 7l3 3"></path><path d="M21 17l-3-3"></path><path d="M21 17l-3 3"></path></svg>
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-slate-900">Quick</h3>
+            <p class="mt-1 text-sm text-slate-600">Seller Payments</p>
+          </article>
+        </div>
+
+        <div class="mt-8 text-center">
+          <a href="#top" data-scroll-top="true" class="focus-ring btn-pop reveal inline-flex items-center justify-center rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 hover:bg-emerald-500">Apply Now</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-slate-900 py-14 sm:py-16">
+      <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 class="reveal text-2xl font-bold tracking-tight text-white sm:text-3xl">Don’t Miss a Good Car Deal</h2>
+        <p class="reveal mx-auto mt-3 max-w-2xl text-slate-300">Seller asking cash? We help you secure the car instantly.</p>
+
+        <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href="tel:+971528664898" data-contact-action="call" class="focus-ring btn-pop reveal inline-flex w-full items-center justify-center rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-400 sm:w-auto">Call Now</a>
+          <a href="https://wa.me/971528664898" data-contact-action="whatsapp" target="_blank" rel="noopener noreferrer" class="focus-ring btn-pop reveal inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/20 sm:w-auto">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-current">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.767.967-.94 1.165-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.882-.787-1.477-1.76-1.65-2.057-.173-.297-.019-.458.13-.606.134-.133.298-.347.446-.52.149-.173.198-.297.298-.495.099-.198.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.148.198 2.095 3.2 5.077 4.487.71.306 1.264.489 1.697.626.713.227 1.362.195 1.875.118.572-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.617h-.004a10.02 10.02 0 0 1-5.106-1.402l-.367-.219-3.797.995 1.013-3.702-.24-.38A10.02 10.02 0 0 1 2.007 12c0-5.514 4.485-10 10-10 2.674 0 5.19 1.04 7.071 2.929A9.938 9.938 0 0 1 22 12c0 5.514-4.485 9.999-9.949 9.999"></path>
+            </svg>
+            <span>WhatsApp Now</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-950 py-10 text-slate-300">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="inline-flex items-center gap-2">
+        <img src="./assets/uae-carloan-logo.png" alt="UAE Car Loan Assistance logo" class="h-8 w-8 rounded-full border border-white/25 bg-white/95 object-cover p-0.5" />
+        <p class="text-lg font-semibold text-white">UAE Car Loan Assistance</p>
+      </div>
+      <p class="mt-2 text-sm">Phone: <a href="tel:+971528664898" data-contact-action="call" class="focus-ring rounded text-emerald-300 underline-offset-2 hover:underline">+971 528664898</a></p>
+      <p class="text-sm">Email: <a href="mailto:uaeautoloans@gmail.com" class="focus-ring rounded text-emerald-300 underline-offset-2 hover:underline">uaeautoloans@gmail.com</a></p>
+      <p class="mt-4 max-w-3xl text-sm text-slate-400">We help you buy used cars with instant seller payment &amp; bank loan support.</p>
+      <p class="mt-2 max-w-3xl text-xs text-slate-500">We are not a private finance company. Loans are arranged through banks only.</p>
+      <p class="mt-4 text-sm">
+        <a href="./terms-and-conditions/index.html" target="_blank" rel="noopener noreferrer" class="focus-ring rounded text-emerald-300 underline-offset-2 hover:underline">Terms &amp; Conditions</a>
+        <span class="mx-2 text-slate-500">|</span>
+        <a href="./privacy-policy/index.html" target="_blank" rel="noopener noreferrer" class="focus-ring rounded text-emerald-300 underline-offset-2 hover:underline">Privacy Policy</a>
+      </p>
+      <p class="mt-6 text-xs text-slate-500">© 2026 UAE Car Loan Assistance</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById("leadForm");
+      const formMessage = document.getElementById("formMessage");
+
+      const fullNameInput = document.getElementById("fullName");
+      const emailInput = document.getElementById("email");
+      const phoneInput = document.getElementById("phone");
+      const salaryInput = document.getElementById("salary");
+
+      const fullNameError = document.getElementById("fullNameError");
+      const emailError = document.getElementById("emailError");
+      const phoneError = document.getElementById("phoneError");
+      const salaryError = document.getElementById("salaryError");
+
+      const salaryBtn = document.getElementById("salaryBtn");
+      const salaryValue = document.getElementById("salaryValue");
+      const salaryMenu = document.getElementById("salaryMenu");
+      const salaryChevron = document.getElementById("salaryChevron");
+      const salaryOptions = Array.from(document.querySelectorAll(".salary-option"));
+      const applyNowLinks = Array.from(document.querySelectorAll("a[data-scroll-top]"));
+      const contactActionLinks = Array.from(document.querySelectorAll("a[data-contact-action]"));
+      const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+
+      function smoothScrollToTop() {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      }
+
+      function getThankYouPath() {
+        return "./thankyou/index.html";
+      }
+
+      function confirmContactAction(action) {
+        if (!isCoarsePointer) {
+          return true;
+        }
+
+        if (action === "call") {
+          return window.confirm("Open your phone dialer to call +971 528664898?");
+        }
+
+        if (action === "whatsapp") {
+          return window.confirm("Open WhatsApp chat with UAE Car Loan Assistance?");
+        }
+
+        return true;
+      }
+
+      function shakeElement(el) {
+        el.classList.remove("shake-field");
+        void el.offsetWidth;
+        el.classList.add("shake-field");
+        setTimeout(() => el.classList.remove("shake-field"), 400);
+      }
+
+      function setFieldError(el, errorEl, message, shouldShake) {
+        el.classList.add("border-red-500", "ring-2", "ring-red-100", "bg-red-50/30");
+        el.setAttribute("aria-invalid", "true");
+        errorEl.textContent = message;
+        errorEl.classList.remove("hidden");
+        if (shouldShake) {
+          shakeElement(el);
+        }
+      }
+
+      function clearFieldError(el, errorEl) {
+        el.classList.remove("border-red-500", "ring-2", "ring-red-100", "bg-red-50/30");
+        el.setAttribute("aria-invalid", "false");
+        errorEl.textContent = "";
+        errorEl.classList.add("hidden");
+      }
+
+      function normalizePhone(raw) {
+        return raw.replace(/[\s\-()]/g, "");
+      }
+
+      function validateName(isLive, shouldShake) {
+        const value = fullNameInput.value.trim();
+
+        if (!value) {
+          setFieldError(fullNameInput, fullNameError, "Full name is required.", shouldShake && !isLive);
+          return false;
+        }
+
+        if (value.length < 3) {
+          setFieldError(fullNameInput, fullNameError, "Full name must be at least 3 characters.", shouldShake && !isLive);
+          return false;
+        }
+
+        clearFieldError(fullNameInput, fullNameError);
+        return true;
+      }
+
+      function validatePhone(isLive, shouldShake) {
+        const value = phoneInput.value.trim();
+        const compact = normalizePhone(value);
+
+        if (!value) {
+          setFieldError(phoneInput, phoneError, "Phone number is required.", shouldShake && !isLive);
+          return false;
+        }
+
+        if (!/^\+9715\d{8}$/.test(compact)) {
+          setFieldError(phoneInput, phoneError, "Enter a valid UAE number (e.g. +9715XXXXXXXX).", shouldShake && !isLive);
+          return false;
+        }
+
+        clearFieldError(phoneInput, phoneError);
+        return true;
+      }
+
+      function validateEmail(isLive, shouldShake) {
+        const value = emailInput.value.trim();
+
+        if (!value) {
+          setFieldError(emailInput, emailError, "Email is required.", shouldShake && !isLive);
+          return false;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+          setFieldError(emailInput, emailError, "Enter a valid email address.", shouldShake && !isLive);
+          return false;
+        }
+
+        clearFieldError(emailInput, emailError);
+        return true;
+      }
+
+      function validateSalary(isLive, shouldShake) {
+        const value = salaryInput.value.trim();
+
+        if (!value) {
+          setFieldError(salaryBtn, salaryError, "Please select your monthly salary range.", shouldShake && !isLive);
+          return false;
+        }
+
+        clearFieldError(salaryBtn, salaryError);
+        return true;
+      }
+
+      function closeSalaryMenu() {
+        salaryMenu.classList.add("hidden-state");
+        salaryBtn.setAttribute("aria-expanded", "false");
+        salaryChevron.classList.remove("rotate-180");
+      }
+
+      function openSalaryMenu() {
+        salaryMenu.classList.remove("hidden-state");
+        salaryBtn.setAttribute("aria-expanded", "true");
+        salaryChevron.classList.add("rotate-180");
+      }
+
+      function updateSelectedSalary(value, label) {
+        salaryInput.value = value;
+        salaryValue.textContent = label;
+        salaryValue.classList.remove("text-slate-500");
+        salaryValue.classList.add("text-slate-800", "font-medium");
+
+        salaryOptions.forEach((option) => {
+          option.classList.toggle("is-selected", option.dataset.value === value);
+        });
+      }
+
+      function resetLeadFormState() {
+        form.reset();
+        salaryInput.value = "";
+        salaryValue.textContent = "Choose salary range (AED)";
+        salaryValue.classList.remove("text-slate-800", "font-medium");
+        salaryValue.classList.add("text-slate-500");
+        salaryOptions.forEach((option) => option.classList.remove("is-selected"));
+        clearFieldError(fullNameInput, fullNameError);
+        clearFieldError(emailInput, emailError);
+        clearFieldError(phoneInput, phoneError);
+        clearFieldError(salaryBtn, salaryError);
+        formMessage.textContent = "";
+        formMessage.className = "min-h-[1.25rem] text-sm";
+      }
+
+      const resetParam = new URLSearchParams(window.location.search).get("reset");
+      if (resetParam === "1") {
+        resetLeadFormState();
+        window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+      }
+
+      salaryBtn.addEventListener("click", function () {
+        const isOpen = salaryBtn.getAttribute("aria-expanded") === "true";
+        if (isOpen) {
+          closeSalaryMenu();
+        } else {
+          openSalaryMenu();
+        }
+      });
+
+      salaryOptions.forEach((option) => {
+        option.addEventListener("click", function () {
+          updateSelectedSalary(option.dataset.value, option.dataset.label);
+          closeSalaryMenu();
+          validateSalary(true, false);
+        });
+      });
+
+      contactActionLinks.forEach((link) => {
+        link.addEventListener("click", function (event) {
+          const action = link.dataset.contactAction;
+
+          if (!confirmContactAction(action)) {
+            event.preventDefault();
+          }
+        });
+      });
+
+      applyNowLinks.forEach((link) => {
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          smoothScrollToTop();
+        });
+      });
+
+      document.addEventListener("click", function (event) {
+        if (!salaryBtn.contains(event.target) && !salaryMenu.contains(event.target)) {
+          closeSalaryMenu();
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeSalaryMenu();
+        }
+      });
+
+      fullNameInput.addEventListener("input", () => validateName(true, false));
+      fullNameInput.addEventListener("blur", () => validateName(true, false));
+
+      emailInput.addEventListener("input", () => validateEmail(true, false));
+      emailInput.addEventListener("blur", () => validateEmail(true, false));
+
+      phoneInput.addEventListener("input", () => validatePhone(true, false));
+      phoneInput.addEventListener("blur", () => validatePhone(true, false));
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const isNameValid = validateName(false, true);
+        const isEmailValid = validateEmail(false, true);
+        const isPhoneValid = validatePhone(false, true);
+        const isSalaryValid = validateSalary(false, true);
+
+        if (!isNameValid || !isEmailValid || !isPhoneValid || !isSalaryValid) {
+          formMessage.textContent = "Please correct the highlighted fields.";
+          formMessage.className = "min-h-[1.25rem] text-sm text-red-600";
+          return;
+        }
+
+        formMessage.textContent = "Thanks! Redirecting...";
+        formMessage.className = "min-h-[1.25rem] text-sm text-emerald-700";
+        window.location.href = getThankYouPath();
+      });
+
+      const revealElements = document.querySelectorAll(".reveal");
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        revealElements.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries, observerRef) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observerRef.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.15,
+            rootMargin: "0px 0px -40px 0px"
+          }
+        );
+
+        revealElements.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+</body>
+</html>
