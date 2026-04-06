@@ -1,0 +1,22 @@
+{
+  "name": "UAE Car Loan Assistance",
+  "short_name": "UAE Car Loan",
+  "description": "Instant seller payment and bank loan support for used cars in UAE.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

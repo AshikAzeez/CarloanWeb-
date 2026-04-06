@@ -5,8 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="UAE Car Loan Assistance helps you secure your dream used car with instant seller payment and bank-approved loan support." />
   <title>UAE Car Loan Assistance</title>
-  <link rel="icon" type="image/png" href="./assets/uae-carloan-logo.png" />
-  <link rel="apple-touch-icon" href="./assets/uae-carloan-logo.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0f172a" />
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -312,8 +316,12 @@
                   <a href="./privacy-policy/index.html" target="_blank" rel="noopener noreferrer" class="focus-ring rounded font-medium text-emerald-700 underline-offset-2 hover:underline">Privacy Policy</a>.
                 </p>
 
-                <button type="submit" class="focus-ring btn-pop inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 hover:bg-emerald-500">
-                  Submit
+                <button id="leadSubmitBtn" type="submit" class="focus-ring btn-pop inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 hover:bg-emerald-500" aria-live="polite">
+                  <svg id="leadSubmitSpinner" class="hidden h-4 w-4 animate-spin text-white" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                    <path class="opacity-90" fill="currentColor" d="M12 2a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7V2z"></path>
+                  </svg>
+                  <span id="leadSubmitText">Submit</span>
                 </button>
 
                 <p id="formMessage" class="min-h-[1.25rem] text-sm" role="status" aria-live="polite"></p>
@@ -617,6 +625,10 @@
     (function () {
       const form = document.getElementById("leadForm");
       const formMessage = document.getElementById("formMessage");
+      const leadSubmitBtn = document.getElementById("leadSubmitBtn");
+      const leadSubmitSpinner = document.getElementById("leadSubmitSpinner");
+      const leadSubmitText = document.getElementById("leadSubmitText");
+      const defaultSubmitLabel = leadSubmitText.textContent;
 
       const fullNameInput = document.getElementById("fullName");
       const emailInput = document.getElementById("email");
@@ -646,6 +658,39 @@
 
       function getThankYouPath() {
         return "./thankyou/index.html";
+      }
+
+      async function submitLeadForm(payload) {
+        const response = await fetch("./contact-submit.php", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        let result = null;
+        try {
+          result = await response.json();
+        } catch (error) {
+          result = null;
+        }
+
+        if (!response.ok || !result || !result.success) {
+          throw new Error((result && result.message) || "Unable to submit right now. Please try again.");
+        }
+
+        return result;
+      }
+
+      function setSubmitLoading(isLoading) {
+        leadSubmitBtn.disabled = isLoading;
+        leadSubmitBtn.setAttribute("aria-busy", isLoading ? "true" : "false");
+        leadSubmitBtn.classList.toggle("opacity-70", isLoading);
+        leadSubmitBtn.classList.toggle("cursor-not-allowed", isLoading);
+        leadSubmitSpinner.classList.toggle("hidden", !isLoading);
+        leadSubmitText.textContent = isLoading ? "Submitting..." : defaultSubmitLabel;
       }
 
       function confirmContactAction(action) {
@@ -855,7 +900,7 @@
       phoneInput.addEventListener("input", () => validatePhone(true, false));
       phoneInput.addEventListener("blur", () => validatePhone(true, false));
 
-      form.addEventListener("submit", function (event) {
+      form.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const isNameValid = validateName(false, true);
@@ -869,9 +914,30 @@
           return;
         }
 
-        formMessage.textContent = "Thanks! Redirecting...";
-        formMessage.className = "min-h-[1.25rem] text-sm text-emerald-700";
-        window.location.href = getThankYouPath();
+        const selectedSalaryLabel = salaryOptions.find((option) => option.dataset.value === salaryInput.value)?.dataset.label || salaryInput.value;
+
+        setSubmitLoading(true);
+        formMessage.textContent = "Submitting your request...";
+        formMessage.className = "min-h-[1.25rem] text-sm text-slate-700";
+
+        try {
+          await submitLeadForm({
+            fullName: fullNameInput.value.trim(),
+            email: emailInput.value.trim(),
+            phone: normalizePhone(phoneInput.value.trim()),
+            salary: salaryInput.value,
+            salaryLabel: selectedSalaryLabel
+          });
+
+          formMessage.textContent = "Thanks! Redirecting...";
+          formMessage.className = "min-h-[1.25rem] text-sm text-emerald-700";
+          window.location.href = getThankYouPath();
+        } catch (error) {
+          formMessage.textContent = error.message || "Submission failed. Please try again.";
+          formMessage.className = "min-h-[1.25rem] text-sm text-red-600";
+        } finally {
+          setSubmitLoading(false);
+        }
       });
 
       const revealElements = document.querySelectorAll(".reveal");
